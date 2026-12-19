@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "generated_at": "2026-12-19T03:06:38Z",
+  "generated_at": "2026-12-19T03:16:38Z",
   "miniguardian": "0.9.1-beta-51.5",
   "uptime_days": 2,
-  "status": "PARANOID",
+  "status": "RECOVERY",
   "today": {
     "date": "2026-12-19",
     "blocked": {
