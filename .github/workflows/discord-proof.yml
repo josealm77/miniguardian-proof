@@ -1,0 +1,100 @@
+# Goes in josealm77/miniguardian-proof at .github/workflows/discord-proof.yml
+#
+# Posts the public proof numbers to the #live-proof Discord channel twice a day.
+# It reads the same signed latest.json the website shows (already 15 minutes
+# behind) and sends counts only: no server address, no IPs, no attacker addresses.
+#
+# One way out only. It never writes to this repo, so the server's push
+# (git pull --ff-only, then push) is never affected, and nothing here can
+# reach the server, the website, or MiniGuardian. If Discord or this job
+# breaks, the proof feed keeps publishing.
+#
+# Needs one repository secret: DISCORD_WEBHOOK_URL.
+# If the webhook URL ever leaks: delete the webhook in Discord, make a new one,
+# and paste it into the secret. Nothing else changes.
+
+name: Discord proof post
+
+on:
+  schedule:
+    # Times are UTC. 12:00 UTC = 6:00 AM CST. 23:30 UTC = 5:30 PM CST, which
+    # is close to the end of the UTC day, so "today" is nearly complete.
+    # GitHub can start scheduled runs late, sometimes by 30+ minutes.
+    - cron: "0 12 * * *"
+    - cron: "30 23 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-proof
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read latest.json and post to Discord
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${WEBHOOK:-}" ]; then
+            echo "::error::Repository secret DISCORD_WEBHOOK_URL is not set."
+            exit 1
+          fi
+
+          # The exact commit this run started on, so there is no CDN cache.
+          curl -fsSL --max-time 30 \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/latest.json" \
+            -o latest.json
+
+          # Do not post old numbers as if they were live. The feed normally
+          # updates every 10 minutes; 3 hours without an update means it
+          # stalled. The run fails (GitHub emails the owner) and nothing posts.
+          age=$(jq -r 'now - (.generated_at | fromdateiso8601) | floor' latest.json)
+          if [ "$age" -gt 10800 ]; then
+            echo "::error::latest.json is $((age / 60)) minutes old; not posting."
+            exit 1
+          fi
+
+          # Build the message from counts only. Every value is a number or a
+          # date picked out by name; nothing else from the file is copied.
+          jq -n --slurpfile l latest.json '
+            def commas: tostring | if length > 3 then (.[:-3] | commas) + "," + .[-3:] else . end;
+            def total(b): (b.scan + b.ssh_bruteforce + b.web_probe + b.flood + b.malware_c2 + b.other);
+            $l[0] as $p
+            | ($p.today.blocked) as $d
+            | ($p.totals.blocked) as $t
+            | {
+                username: "MiniGuardian live proof",
+                allowed_mentions: { parse: [] },
+                embeds: [{
+                  title: "MiniGuardian on a live public server",
+                  url: "https://jayceautomata.com/proof.html",
+                  description: (
+                    "**\(total($t) | commas)** attacks blocked since \($p.totals.since | tostring | .[0:10])"
+                    + " from **\($p.totals.unique_sources | commas)** attacking addresses.\n"
+                    + "Signed with Ed25519, one link per UTC day. Check it yourself on the proof page."
+                  ),
+                  fields: [
+                    { name: "Today (UTC \($p.today.date | tostring | .[0:10]))",
+                      value: "\(total($d) | commas) blocked from \($p.today.unique_sources | commas) addresses",
+                      inline: false },
+                    { name: "Port scans",          value: ($d.scan | commas),           inline: true },
+                    { name: "Password guessing",   value: ($d.ssh_bruteforce | commas), inline: true },
+                    { name: "Web probes",          value: ($d.web_probe | commas),      inline: true },
+                    { name: "Floods",              value: ($d.flood | commas),          inline: true },
+                    { name: "Malware call-home",   value: ($d.malware_c2 | commas),     inline: true },
+                    { name: "Other",               value: ($d.other | commas),          inline: true }
+                  ],
+                  footer: { text: "Data time \($p.generated_at | tostring) (15 minutes behind). Counts only: no addresses are published." }
+                }]
+              }' > message.json
+
+          curl -fsS --max-time 30 -H "Content-Type: application/json" \
+            --data @message.json "${WEBHOOK}?wait=true" -o /dev/null
+          echo "Posted to Discord."
