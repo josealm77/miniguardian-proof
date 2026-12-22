@@ -1,28 +1,28 @@
 {
   "version": 1,
-  "generated_at": "2026-12-22T01:17:49Z",
+  "generated_at": "2026-12-22T01:27:49Z",
   "miniguardian": "0.9.1-beta-51.6",
   "uptime_days": 5,
-  "status": "HOSTILE",
+  "status": "PARANOID",
   "today": {
     "date": "2026-12-22",
     "blocked": {
-      "scan": 509,
+      "scan": 559,
       "ssh_bruteforce": 0,
       "web_probe": 0,
       "flood": 0,
       "malware_c2": 0,
       "other": 0
     },
-    "unique_sources": 113,
-    "detected": 509,
-    "contained": 509,
+    "unique_sources": 117,
+    "detected": 559,
+    "contained": 559,
     "recovered": 0
   },
   "totals": {
     "since": "2026-12-18",
     "blocked": {
-      "scan": 29848,
+      "scan": 29898,
       "ssh_bruteforce": 32,
       "web_probe": 0,
       "flood": 0,
@@ -54,15 +54,15 @@
     },
     {
       "date": "2026-12-22",
-      "blocked_total": 509,
-      "unique_sources": 113
+      "blocked_total": 559,
+      "unique_sources": 117
     }
   ],
   "own_tests_excluded": true,
   "signature": {
-    "day_hash": "bc565b2acace888d863fa5f4002ed5160cedce283a3ccaadf4091d953154db3d",
+    "day_hash": "fbc50a41449e30ecd810eca95a65b314b4390964fc6fe6a3337a782fea0e730a",
     "prev_hash": "c037ec71fe3217d4c048ff1d4a8b79eb93881af3ca3df29c9cc400ce0a575f27",
-    "sig": "cb8bc2db89b962fdb1434bca131746c883616fd5e6ea9a02d63e1904ecb3c2f3412fbf8475dc53e4fab3d62258658a30506870ddd53a754a6cec1fce0cf1fe07",
+    "sig": "aceca01b61342666acdb9955d0ba365dfa956efbf701d55b5a6b0713bea12783a0da73ce3fc1f7e8f704b242c4f746ede5a112bd0796833677e27a0e0d960a07",
     "public_key": "4367ad58a1373a4ea378c0de8461932fed77a6cbe22bf3619cbcb520ed5fb1d6"
   }
 }
