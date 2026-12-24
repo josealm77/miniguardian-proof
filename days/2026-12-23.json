@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "miniguardian": "0.9.1-beta-51.6",
+  "today": {
+    "date": "2026-12-23",
+    "blocked": {
+      "scan": 6964,
+      "ssh_bruteforce": 18,
+      "web_probe": 0,
+      "flood": 0,
+      "malware_c2": 0,
+      "other": 3
+    },
+    "unique_sources": 106,
+    "detected": 6985,
+    "contained": 6985,
+    "recovered": 0
+  },
+  "signature": {
+    "day_hash": "2904530aa74a27d383c2fae926eb1740a511c50748e446b4716ad87629dc3be3",
+    "prev_hash": "dab72f228b35e428b350d50bce00d8e7c3a772f1d520ac0dc30fec83b04f5e08",
+    "sig": "97f8f4cc6f174a1e204027315513383ee6649e43a8edfda5f5f30a81246d19e9613e34618f5fa02643a9b83715c686e8df9d1f120f16a40705d3dc17ac42120c",
+    "public_key": "4367ad58a1373a4ea378c0de8461932fed77a6cbe22bf3619cbcb520ed5fb1d6"
+  }
+}
