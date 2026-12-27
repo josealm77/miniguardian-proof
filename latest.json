@@ -1,28 +1,28 @@
 {
   "version": 1,
-  "generated_at": "2026-12-26T23:58:45Z",
+  "generated_at": "2026-12-27T00:08:45Z",
   "miniguardian": "0.9.1-beta-53",
-  "uptime_days": 9,
+  "uptime_days": 10,
   "status": "NORMAL",
   "today": {
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "blocked": {
-      "scan": 8655,
-      "ssh_bruteforce": 22,
+      "scan": 101,
+      "ssh_bruteforce": 0,
       "web_probe": 0,
       "flood": 0,
       "malware_c2": 0,
-      "other": 4
+      "other": 0
     },
-    "unique_sources": 54,
-    "detected": 8681,
-    "contained": 8681,
+    "unique_sources": 15,
+    "detected": 101,
+    "contained": 101,
     "recovered": 0
   },
   "totals": {
     "since": "2026-12-18",
     "blocked": {
-      "scan": 67075,
+      "scan": 67176,
       "ssh_bruteforce": 82,
       "web_probe": 0,
       "flood": 0,
@@ -76,13 +76,18 @@
       "date": "2026-12-26",
       "blocked_total": 8681,
       "unique_sources": 54
+    },
+    {
+      "date": "2026-12-27",
+      "blocked_total": 101,
+      "unique_sources": 15
     }
   ],
   "own_tests_excluded": true,
   "signature": {
-    "day_hash": "623f5679b01f8459f9f63b074260cee15ec7047312dafe3d9a1c0a58965e94df",
-    "prev_hash": "72ce88ff53fee189e81497f533c5f115b2f41877965daa55abad996601ec23df",
-    "sig": "cc597badbb5522f09142f095210defe7d8bcb59c42f2cb142f8568c9d8bd801db6a666bcb188b1fcfa9a280252aac4d8dee06bc5dd31bd821ba866c8ebfd9c06",
+    "day_hash": "3a74fa7a8e2a509d47298a1923144f6e3505af733c4857f6741832e358a93fea",
+    "prev_hash": "623f5679b01f8459f9f63b074260cee15ec7047312dafe3d9a1c0a58965e94df",
+    "sig": "d1ad8dece3ee546598525809edb115ef75be4c7cc3112205906a0c5f4a4dd9a12f734f1795552d06f7247d496beb6018c74f194701551782a470e898bef4c70a",
     "public_key": "4367ad58a1373a4ea378c0de8461932fed77a6cbe22bf3619cbcb520ed5fb1d6"
   }
 }
