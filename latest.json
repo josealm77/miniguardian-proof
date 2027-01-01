@@ -1,28 +1,28 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T23:50:14Z",
+  "generated_at": "2027-01-01T00:00:14Z",
   "miniguardian": "0.9.1-beta-54",
-  "uptime_days": 14,
+  "uptime_days": 15,
   "status": "NORMAL",
   "today": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "blocked": {
-      "scan": 6728,
-      "ssh_bruteforce": 2,
+      "scan": 26,
+      "ssh_bruteforce": 0,
       "web_probe": 0,
       "flood": 0,
       "malware_c2": 0,
-      "other": 12
+      "other": 0
     },
-    "unique_sources": 75,
-    "detected": 6742,
-    "contained": 6742,
+    "unique_sources": 12,
+    "detected": 26,
+    "contained": 26,
     "recovered": 0
   },
   "totals": {
     "since": "2026-12-18",
     "blocked": {
-      "scan": 111242,
+      "scan": 111268,
       "ssh_bruteforce": 120,
       "web_probe": 0,
       "flood": 0,
@@ -32,11 +32,6 @@
     "unique_sources": 514
   },
   "last_14_days": [
-    {
-      "date": "2026-12-18",
-      "blocked_total": 6467,
-      "unique_sources": 33
-    },
     {
       "date": "2026-12-19",
       "blocked_total": 6481,
@@ -101,13 +96,18 @@
       "date": "2026-12-31",
       "blocked_total": 6742,
       "unique_sources": 75
+    },
+    {
+      "date": "2027-01-01",
+      "blocked_total": 26,
+      "unique_sources": 12
     }
   ],
   "own_tests_excluded": true,
   "signature": {
-    "day_hash": "a0e5215df76f221f10f0ded8be4f6c82ab1f11f7e3f8752ff158ea8b80751a02",
-    "prev_hash": "9ea5d7d29a09a034c425a97a0349e0d87753d0702e08fd9051b75a84aac0b72b",
-    "sig": "3d47e8cccc1aecd440a22d38ecb787bb78b088af31e29e447f2320fdbca947c951357760e9b04b82020e3b8aba0d109a7b7dc215d846ebf585cd8a65c502e207",
+    "day_hash": "9a91eb087d58a1c0ca641d3f6f6fa2fe78052da54e89a1f3ac75a7ab85231ebe",
+    "prev_hash": "a0e5215df76f221f10f0ded8be4f6c82ab1f11f7e3f8752ff158ea8b80751a02",
+    "sig": "5762485374bb8072ffb74e45a85013d30804e396715e993344b4c56a017e22c641d6b077c9d1559301e8095ee27fe9efcf76d92254eff84d9ab83206517a0e0e",
     "public_key": "4367ad58a1373a4ea378c0de8461932fed77a6cbe22bf3619cbcb520ed5fb1d6"
   }
 }
